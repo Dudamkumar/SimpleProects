@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>This is the login page</title>
+<link rel="script" type="text/script" href="js.js">
+</head>
+<body>
+<form id="userForm">
+	<input type="text" name="text_name"/>
+	<button type="submit">Send</button>
+</form>
+<script>
+	document.getElementById("userForm").addEventListener("submit",
+		async (e) =>{
+			e.preventDefault();
+			const name=document.getElementById("txt_name").value;
+
+			const res = await fetch("http://localhost:3000/api/user",{
+
+             method :"POST",
+             headers:{"Content-Type":"application/json"},
+             body:
+             JSON.stringify({name}),
+
+			});
+			const data = await res.json();
+			console.log(data);
+		});
+</script>
+</body>
+</html>
